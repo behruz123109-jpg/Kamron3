@@ -3,12 +3,15 @@ const bcrypt = require('bcryptjs');
 require('dotenv').config();
 
 // Lokal ishga tushirishda: fayl asosidagi SQLite (Turso talab qilinmaydi)
-// Vercel'da: TURSO_DATABASE_URL + TURSO_AUTH_TOKEN orqali bulutdagi baza
-const client = createClient({
-  url: process.env.TURSO_DATABASE_URL || 'file:./gold-mebel.db',
-  authToken: process.env.TURSO_AUTH_TOKEN || undefined,
-});
+// Vercel yoki local muhitga moslashuvchan URL sozlamasi
+const dbUrl = process.env.TURSO_DATABASE_URL;
+const dbToken = process.env.TURSO_AUTH_TOKEN;
 
+// Agar bulut parametrlari bo'lsa Turso'ga, bo'lmasa lokal SQLite fayliga ulanadi
+const client = createClient({
+  url: dbUrl ? dbUrl : 'file:./gold-mebel.db',
+  authToken: dbToken ? dbToken : undefined,
+});
 // ---------- YORDAMCHI FUNKSIYALAR (better-sqlite3 uslubiga o'xshash, lekin async) ----------
 async function run(sql, args = []) {
   const res = await client.execute({ sql, args });
