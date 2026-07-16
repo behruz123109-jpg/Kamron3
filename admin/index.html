@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gold Mebel — Admin Panel</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <div class="login-logo">Gold Mebel</div>
+    <div class="login-sub">Admin panelga xush kelibsiz</div>
+    <div id="loginError" class="login-error"></div>
+    <form id="loginForm">
+      <div class="field">
+        <label>Login</label>
+        <input type="text" id="loginUsername" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label>Parol</label>
+        <input type="password" id="loginPassword" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Kirish</button>
+    </form>
+    <div class="login-hint">gold-mebel.uz &middot; ustalar uchun boshqaruv paneli</div>
+  </div>
+</div>
+
+<div id="app" class="app hidden">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="name">Gold Mebel</div>
+      <div class="role">Admin panel</div>
+    </div>
+    <div class="tape-divider"></div>
+    <nav class="nav" id="navLinks">
+      <a href="#/dashboard" data-route="dashboard"><span class="ic">📊</span> Boshqaruv paneli</a>
+      <a href="#/products" data-route="products"><span class="ic">🪑</span> Mahsulotlar</a>
+      <a href="#/orders" data-route="orders"><span class="ic">📦</span> Buyurtmalar</a>
+      <a href="#/team" data-route="team" id="navTeam"><span class="ic">👥</span> Jamoa</a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="sidebar-user">
+        <b id="sidebarUserName">-</b>
+        <span id="sidebarUserRole">-</span>
+      </div>
+      <button class="btn btn-ghost btn-block btn-sm" id="logoutBtn">Chiqish</button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <h1 id="pageTitle">Boshqaruv paneli</h1>
+    </div>
+    <div class="content" id="content">
+      <!-- sahifa mazmuni shu yerga chiqadi -->
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modalBg">
+  <div class="modal" id="modal"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
