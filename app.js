@@ -45,4 +45,4 @@ app.on('new_order', ({ order }) => { if (bot) notifyAdminsNewOrder(bot, order.id
 // Admin panelda status o'zgarganda -> mijozga Telegram orqali xabar
 app.on('order_status_changed', ({ order, customer }) => { if (bot) notifyCustomerStatusChange(bot, customer, order); });
 
-module.exports = { app, bot };
+module.exports = app;
